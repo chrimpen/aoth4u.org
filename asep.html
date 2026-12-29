@@ -28,6 +28,10 @@
         --mint: #bfe7df;
         --teal: #086762;
         --sea: #7bc5be;
+        --amber: #ffc107;
+        --rose: #f43f5e;
+        --rose-hover: #e11d48;
+        --header-size: 112px;
       }
       html {
         scroll-behavior: smooth;
@@ -73,31 +77,90 @@
         display: flex;
         align-items: center;
       }
-      .logo {
-        font:
-          900 40px/1 "Inter",
-          "Arial",
-          sans-serif;
+      .logo,
+      .brand {
+        font-family: "Inter", Arial, sans-serif;
+        font-weight: 900;
         letter-spacing: -0.065em;
+        color: var(--ink);
+        white-space: nowrap;
+      }
+      .logo {
+        width: max-content;
+        flex-shrink: 0;
+        gap: 0.22em;
+        font-size: 40px;
+        line-height: 1;
+        background-color: var(--amber);
+        border-radius: 10px;
+      }
+      .logo::before {
+        content: "";
+        flex: none;
+        width: 1.6em;
+        height: 2em;
+        background: url("/asep-icon-512.png") center / auto 155% no-repeat;
       }
       .logo b,
       .brand b {
         color: var(--red);
         font-weight: inherit;
       }
-      header {
-        padding: 27px 0 20px;
-        position: relative;
-        z-index: 3;
+      #publicHeader,
+      .appbar {
+        background: var(--amber);
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
       }
-      header .wrap {
-        justify-content: space-between;
+      #publicHeader {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+      }
+      #publicHeader .wrap {
+        width: 100%;
+        min-height: var(--header-size);
+        padding: 8px clamp(12px, 3vw, 20px);
+        gap: 12px;
       }
       nav {
-        gap: 36px;
+        margin-left: auto;
+        gap: 12px;
+      }
+      #navigation a,
+      #publicHeader .entry,
+      #publicHeader .menu,
+      .appbar .text-action,
+      .courses summary {
+        background: var(--rose);
+        color: #fff;
+        font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        font-weight: 700;
+        letter-spacing: 0.2px;
+        border: 0;
+        border-radius: 12px;
+        box-shadow: 0 6px 18px rgba(244, 63, 94, 0.25);
+        transition: background-color 0.2s ease;
+      }
+      #navigation a,
+      #publicHeader .entry {
+        padding: 14px 18px;
         font-size: 16px;
-        font-weight: 600;
-        letter-spacing: -0.2px;
+        line-height: 1.25;
+        white-space: nowrap;
+      }
+      #navigation a:hover,
+      #publicHeader .entry:hover,
+      #publicHeader .menu:is(:hover, [aria-expanded="true"]),
+      .appbar .text-action:hover,
+      .courses summary:hover,
+      .courses[open] summary {
+        background: var(--rose-hover);
+        text-decoration: none;
+      }
+      #navigation a:focus-visible,
+      #publicHeader :focus-visible,
+      .appbar :focus-visible {
+        outline-color: var(--ink);
       }
       .entry,
       .btn {
@@ -106,13 +169,6 @@
         justify-content: center;
         white-space: nowrap;
         line-height: 1.15;
-      }
-      .entry {
-        background: var(--ink);
-        color: #fff;
-        padding: 15px 23px;
-        font-size: 16px;
-        border-radius: 14px;
       }
       .entry svg,
       .btn svg {
@@ -161,11 +217,6 @@
       }
       h1 .line {
         display: block;
-      }
-      .brand {
-        font-family: Inter, Arial, sans-serif;
-        font-weight: 900;
-        letter-spacing: -0.065em;
       }
       .mark {
         position: relative;
@@ -456,11 +507,8 @@
         justify-content: space-between;
       }
       footer .logo {
-        color: #fff;
         font-size: 30px;
-      }
-      footer .logo b {
-        color: var(--gold);
+        padding: 6px 17px 6px 10px;
       }
       footer .caption {
         margin-top: 13px;
@@ -499,8 +547,16 @@
         .ctas .alt {
           font-size: 15px;
         }
-        nav {
-          gap: 20px;
+        #navigation a,
+        #publicHeader .entry {
+          padding: 14px 12px;
+          font-size: 15px;
+        }
+        #publicHeader .wrap, nav {
+          gap: 9px;
+        }
+        #publicHeader .logo {
+          font-size: 34px;
         }
         h2 {
           font-size: 42px;
@@ -522,35 +578,36 @@
         .wrap {
           width: min(88%, 650px);
         }
-        header {
-          padding: 21px 0 15px;
+        :root {
+          --header-size: 80px;
         }
-        .logo {
-          font-size: 31px;
+        #publicHeader .wrap {
+          gap: 10px;
+        }
+        #publicHeader .logo {
+          font-size: clamp(24px, 7.65vw, 31px);
         }
         nav {
           display: none;
         }
-        header .menu {
+        #publicHeader .menu {
           display: flex;
           align-items: center;
           justify-content: center;
           padding: 0;
-          background: none;
-          border: 0;
-          width: 26px;
-          height: 36px;
-          margin-left: 19px;
+          width: 44px;
+          height: 44px;
+          flex-shrink: 0;
         }
         header .menu svg {
-          width: 26px;
-          height: 26px;
+          width: 23px;
+          height: 23px;
         }
-        header .entry {
-          padding: 11px 15px;
+        #publicHeader .entry {
+          padding: 0 14px;
+          min-height: 44px;
           margin-left: auto;
           font-size: 14px;
-          border-radius: 11px;
           gap: 7px;
         }
         header .entry svg {
@@ -724,11 +781,14 @@
         .intro .label {
           font-size: 12px;
         }
-        .logo {
-          font-size: 27px;
+        #publicHeader .wrap {
+          gap: 7px;
         }
-        header .entry {
-          padding: 10px 12px;
+        #publicHeader .entry {
+          padding: 0 11px;
+        }
+        #publicHeader .entry svg {
+          display: none;
         }
         .hero .wrap {
           padding-top: 25px;
@@ -737,16 +797,30 @@
       @media (max-width: 999px) {
         nav.open {
           position: absolute;
-          top: 95%;
-          left: 5%;
-          right: 5%;
+          top: calc(100% - 3px);
+          right: 12px;
           display: flex;
           flex-direction: column;
-          background: #fff;
-          gap: 22px;
-          border-radius: 20px;
-          padding: 26px;
-          box-shadow: 0 10px 24px #1333331a;
+          width: min(320px, calc(100% - 24px));
+          max-height: calc(100dvh - var(--header-size) - 8px);
+          overflow: auto;
+          text-align: center;
+          background: var(--rose);
+          border-radius: 12px;
+          gap: 0;
+          padding: 8px;
+          box-shadow: 0 16px 30px #13262635;
+        }
+        #navigation.open a {
+          padding: 13px 10px;
+          font-size: 15px;
+          box-shadow: none;
+          min-height: 44px;
+          white-space: normal;
+          border-radius: 7px;
+        }
+        #navigation.open a:focus-visible {
+          outline-offset: -2px;
         }
       }
       .sample {
@@ -806,12 +880,11 @@
         outline: 3px solid #006d8c;
         outline-offset: 4px;
       }
-      footer :focus-visible,
-      .entry:focus-visible {
+      footer :focus-visible {
         outline-color: #ffbf09;
       }
       html {
-        scroll-padding-top: 15px;
+        scroll-padding-top: calc(var(--header-size) + 10px);
       }
       body {
         overflow-wrap: break-word;
@@ -824,8 +897,7 @@
       .entry:hover {
         text-decoration: none;
       }
-      .btn:hover,
-      .entry:hover {
+      .btn:hover {
         filter: brightness(0.94);
       }
       .choice {
@@ -1000,8 +1072,7 @@
         align-items: center;
         gap: 20px;
         justify-content: space-between;
-        padding: 9px 18px;
-        background: var(--paper);
+        padding: 6px 18px;
         z-index: 5;
         flex-wrap: wrap;
       }
@@ -1010,7 +1081,7 @@
       }
       .appbar .actions {
         display: flex;
-        gap: 17px;
+        gap: 12px;
         font-size: 14px;
         align-items: center;
       }
@@ -1020,7 +1091,7 @@
         font-weight: bold;
         min-height: 38px;
         line-height: 38px;
-        padding: 0;
+        padding: 0 14px;
       }
       .courses {
         position: relative;
@@ -1070,28 +1141,17 @@
         min-height: 0;
         background: #fffdf6;
       }
-      @media (min-width: 1000px) {
-        nav {
-          gap: clamp(16px, 2.4vw, 36px);
+      @media (max-height: 480px) {
+        #publicHeader {
+          position: relative;
         }
-      }
-      @media (max-width: 999px) {
+        html {
+          scroll-padding-top: 10px;
+        }
         nav.open {
-          max-height: 75dvh;
-          overflow: auto;
-          align-items: stretch;
-          text-align: center;
-          gap: 4px;
-          padding: 14px 18px;
-        }
-        nav.open a {
-          padding: 13px;
-          min-height: 44px;
-        }
-        header .menu {
-          width: 40px;
-          height: 42px;
-          margin-left: 10px;
+          position: fixed;
+          top: 8px;
+          max-height: calc(100dvh - 16px);
         }
       }
       @media (max-width: 560px) {
@@ -1108,6 +1168,8 @@
         .appbar .text-action,
         .courses summary {
           font-size: 13px;
+          padding: 0 9px;
+          border-radius: 10px;
         }
         #appGuide {
           padding: 7px 12px;
@@ -1159,9 +1221,7 @@
         .appbar .text-action,
         .courses summary {
           font-size: 12px;
-        }
-        nav {
-          font-size: 15px;
+          padding: 0 7px;
         }
         .hint small {
           font-size: 13px;
@@ -1191,7 +1251,7 @@
     >
     <header id="publicHeader">
       <div class="wrap flex">
-        <a class="logo" href="#top" aria-label="ΑΣΕΠ4U, αρχή σελίδας">ΑΣΕΠ<b>4U</b></a>
+        <a class="logo" href="#top" aria-label="ΑΣΕΠ4U, αρχή σελίδας"><span>ΑΣΕΠ<b>4U</b></span></a>
         <nav id="navigation" aria-label="Πλοήγηση ΑΣΕΠ4U">
           <a href="#demo">Η εφαρμογή</a><a href="#plans">Πρόσβαση και μαθήματα</a
           ><a href="#sources">Επίσημες πηγές</a><a href="/asep?app=1&amp;contact=1">Βοήθεια</a>
@@ -1570,7 +1630,7 @@
     <footer id="publicFooter">
       <div class="wrap foot">
         <div>
-          <a class="logo" href="#top" aria-label="ΑΣΕΠ4U, αρχή σελίδας">ΑΣΕΠ<b>4U</b></a>
+          <a class="logo" href="#top" aria-label="ΑΣΕΠ4U, αρχή σελίδας"><span>ΑΣΕΠ<b>4U</b></span></a>
           <div class="caption">Ανεξάρτητη εκπαιδευτική εφαρμογή για τον διαγωνισμό του ΑΣΕΠ.</div>
           <div class="footmenu">
             <a href="/asep?app=1">Άνοιγμα Εφαρμογής</a><a href="/">Α.Ο.Θ.</a><a href="/aod">Α.Ο.Δ.</a
@@ -1631,7 +1691,7 @@
     </footer>
     <div id="appShell" hidden>
       <div class="appbar">
-        <a class="logo" href="/asep?home=1" aria-label="Πίσω στην αρχική του ΑΣΕΠ4U">ΑΣΕΠ<b>4U</b></a>
+        <a class="logo" href="/asep?home=1" aria-label="Πίσω στην αρχική του ΑΣΕΠ4U"><span>ΑΣΕΠ<b>4U</b></span></a>
         <div class="actions">
           <button type="button" class="text-action" data-install id="installBtn" aria-haspopup="dialog">
             Εγκατάσταση
